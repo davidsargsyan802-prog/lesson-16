@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./head') %>
+<body>
+    <div class="mainBoard">
+        <div class="formIn">
+            <form action="/todoInfo" method="post" id="todoForm">
+                <input type="text" name="title" placeholder="enter To Do...">
+                <button type="submit" id="okBtn">confirm</button>
+            </form>
+        </div>
+        <div class="formOut">
+            <ul>
+                <% tododata.forEach(todo => { %>
+                    <li>
+                        <span><%= todo.title %></span>
+                        <form action="/todoInfo/delete" method="post">
+                            <input type="hidden" name="id" value="<%= todo.id %>">
+                            <button type="submit">delete</button>
+                        </form>
+                        
+                         <form action="/todoInfo/edit" method="post">
+                            <input type="hidden" name="id" value="<%= todo.id %>">
+                            <input type="text" name="title" placeholder="new title">
+                            <button type="submit">edit</button>
+                        </form>
+                    </li>
+               <% }); %>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
